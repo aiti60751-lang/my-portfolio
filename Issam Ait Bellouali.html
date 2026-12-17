@@ -1,0 +1,208 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Issam Ait Bellouali</title>
+<meta name="claude:search" content="Personal portfolio website of a Moroccan computer engineering student focused on AI and machine learning. Shows a short ML engineering internship, three AI projects (HR screening platform, multi-agent crypto prediction system, AI business assistant), skills, education and contact links. Also called a developer portfolio or personal site.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: fixed identity column on the left (name, links, status), scrolling work on the right; stacks on phones. */
+:root{
+  --bg:#f3f6fa;
+  --surface:#ffffff;
+  --fg:#101a2b;
+  --muted:#52607a;
+  --line:#d5dde9;
+  --accent:#1f5fbf;
+  --accent-soft:#e3edfb;
+  --on-accent:#ffffff;
+  --display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --body:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1320;--surface:#131d2f;--fg:#e8eef8;--muted:#9aa8c0;--line:#25324a;
+    --accent:#7db0ff;--accent-soft:#1a2b49;--on-accent:#0c1320;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1320;--surface:#131d2f;--fg:#e8eef8;--muted:#9aa8c0;--line:#25324a;
+  --accent:#7db0ff;--accent-soft:#1a2b49;--on-accent:#0c1320;color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-block:clamp(24px,5vw,64px);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(32px,6vw,80px)}
+aside{align-self:start;position:sticky;top:clamp(24px,5vw,64px);min-width:0}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2rem,4.2vw,2.6rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.role{font-family:var(--mono);font-size:.82rem;color:var(--accent);margin:0 0 20px;letter-spacing:.02em}
+.lede{color:var(--muted);margin:0 0 24px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;border:1px solid var(--line);background:var(--surface);padding:6px 12px;border-radius:999px;margin-bottom:24px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:block}
+.links{display:flex;flex-direction:column;gap:8px;font-size:.95rem}
+.links a,.links button{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);background:var(--surface);color:var(--fg);text-decoration:none;border-radius:8px;font:inherit;cursor:pointer;text-align:left;min-width:0}
+.links a:hover,.links button:hover{border-color:var(--accent)}
+.links span.v{font-family:var(--mono);font-size:.78rem;color:var(--muted);overflow-wrap:anywhere;text-align:right}
+main{min-width:0;display:flex;flex-direction:column;gap:clamp(40px,6vw,64px)}
+h2{font-family:var(--mono);font-weight:500;font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:0 0 20px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+h3{font-family:var(--display);font-weight:700;font-size:1.25rem;line-height:1.25;margin:0;letter-spacing:-.01em}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap}
+.when{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.org{color:var(--muted);margin:2px 0 12px}
+ul.pts{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
+ul.pts li::marker{color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,26px)}
+.projects{display:flex;flex-direction:column;gap:16px}
+.card p{margin:8px 0 14px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}
+.tags li{font-family:var(--mono);font-size:.74rem;background:var(--accent-soft);color:var(--accent);padding:3px 9px;border-radius:6px}
+.tag-note{font-family:var(--mono);font-size:.72rem;color:var(--muted);border:1px solid var(--line);padding:2px 8px;border-radius:6px;white-space:nowrap}
+dl.skills{margin:0;display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:14px 20px}
+dl.skills dt{font-family:var(--mono);font-size:.8rem;color:var(--muted);padding-top:2px}
+dl.skills dd{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+dl.skills dd span{border:1px solid var(--line);background:var(--surface);padding:2px 10px;border-radius:6px;font-size:.88rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px}
+.two p{margin:0 0 6px}
+.small{color:var(--muted);font-size:.92rem}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:860px){
+  .wrap{grid-template-columns:minmax(0,1fr)}
+  aside{position:static}
+  dl.skills{grid-template-columns:minmax(0,1fr);gap:6px}
+  dl.skills dd{margin-bottom:10px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .links a,.links button,.card{transition:border-color .15s}
+  .card:hover{border-color:var(--accent)}
+}
+</style>
+
+<div class="wrap">
+  <aside>
+    <h1>Issam Ait Bellouali</h1>
+    <p class="role">AI / ML engineering · Taroudant, Morocco</p>
+    <p class="lede">Second-year Computer Engineering student building LLM applications, multi-agent systems and time-series models.</p>
+    <div class="status"><i aria-hidden="true"></i>Looking for an AI/ML internship</div>
+    <nav class="links" aria-label="Contact and profiles">
+      <a href="https://github.com/aiti60751-lang" target="_blank" rel="noopener"><span>GitHub</span><span class="v">aiti60751-lang</span></a>
+      <a href="https://linkedin.com/in/issam-ait-bellouali-204b2a36a" target="_blank" rel="noopener"><span>LinkedIn</span><span class="v">issam-ait-bellouali</span></a>
+      <button type="button" id="copy-mail" aria-label="Copy email address"><span id="mail-label">Email</span><span class="v" id="mail-text">iait43277@gmail.com</span></button>
+    </nav>
+  </aside>
+
+  <main>
+    <section aria-labelledby="exp">
+      <h2 id="exp">Experience</h2>
+      <article>
+        <div class="head"><h3>ML Engineering Intern</h3><span class="when">Sep–Oct 2026 · ~20 days</span></div>
+        <p class="org">World Trade Factory (WTF) · Remote, short-term internship</p>
+        <ul class="pts">
+          <li>Contributed to an LSTM-based market momentum scoring project in Python, working with financial time-series data.</li>
+          <li>Implemented model persistence for weights, scalers and metadata, and improved training configuration with weight decay and gradient clipping.</li>
+          <li>Wrote automated tests for model persistence and training, and addressed code-review feedback.</li>
+          <li>Delivered Pull Request #2, merged into the project's main branch.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section aria-labelledby="proj">
+      <h2 id="proj">Projects</h2>
+      <div class="projects">
+        <article class="card">
+          <div class="head"><h3>CareerForge AI</h3></div>
+          <p>AI-powered HR screening platform, built end to end for automated resume screening and candidate ranking.</p>
+          <ul class="pts">
+            <li>Hybrid Rules + AI scoring engine that combines a 251-skill NLP database with Groq LLaMA inference, about 5–8 seconds per candidate evaluation.</li>
+            <li>Seven-view Streamlit app: dashboard, ranking, candidate profiling and AI-generated interview questions.</li>
+            <li>300+ resumes analyzed during testing. Deployed on Streamlit Cloud and Netlify, and demonstrated to a UAE-based recruitment agency, which gave positive technical feedback.</li>
+          </ul>
+          <ul class="tags"><li>Python</li><li>Streamlit</li><li>Groq LLaMA</li><li>NLP</li><li>Streamlit Cloud</li><li>Netlify</li></ul>
+        </article>
+
+        <article class="card">
+          <div class="head"><h3>CrowdWisdomTrading</h3><span class="tag-note">internship assessment</span></div>
+          <p>Multi-agent crypto prediction system delivered as a functional prototype.</p>
+          <ul class="pts">
+            <li>Five specialized agents (MarketSearch, ApifyScraper, KronosPredictor, KellyRisk, Orchestrator) running in a feedback-loop architecture.</li>
+            <li>Real-time data aggregation from Polymarket, Kalshi and Apify.</li>
+            <li>Kronos time-series forecasting and Kelly Criterion position sizing, with the OpenRouter LLM API and agent tool use.</li>
+          </ul>
+          <ul class="tags"><li>Multi-agent</li><li>Kronos</li><li>Kelly Criterion</li><li>OpenRouter</li><li>Apify</li></ul>
+        </article>
+
+        <article class="card">
+          <div class="head"><h3>AXIO</h3><span class="tag-note">prototype</span></div>
+          <p>Full-stack AI assistant for small-business customer service and content automation, with a $99/month SaaS pricing model defined.</p>
+          <ul class="pts">
+            <li>FastAPI backend with LLM inference pipelines, using the Groq and OpenRouter APIs.</li>
+          </ul>
+          <ul class="tags"><li>FastAPI</li><li>Groq</li><li>OpenRouter</li><li>LLM pipelines</li></ul>
+        </article>
+      </div>
+      <p class="small" style="margin:16px 0 0">Code and more projects are on <a href="https://github.com/aiti60751-lang" target="_blank" rel="noopener">GitHub</a>.</p>
+    </section>
+
+    <section aria-labelledby="skills">
+      <h2 id="skills">Skills</h2>
+      <dl class="skills">
+        <dt>AI / ML</dt>
+        <dd><span>LangChain</span><span>LlamaIndex</span><span>Groq API</span><span>OpenRouter</span><span>PyTorch</span><span>scikit-learn</span><span>LSTM / time series</span><span>Multi-agent systems</span><span>Agentic AI</span><span>Prompt engineering</span><span>RAG</span></dd>
+        <dt>Backend</dt>
+        <dd><span>Python</span><span>FastAPI</span><span>Streamlit</span><span>JavaScript</span><span>HTML/CSS</span></dd>
+        <dt>Deployment &amp; tools</dt>
+        <dd><span>Git / GitHub</span><span>Streamlit Cloud</span><span>Netlify</span><span>CI/CD</span></dd>
+        <dt>Data</dt>
+        <dd><span>PostgreSQL</span><span>Supabase</span><span>PDF processing</span><span>Data pipelines</span></dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="edu">
+      <h2 id="edu">Education</h2>
+      <div class="two">
+        <div>
+          <h3 style="font-size:1.05rem">Licence en Génie Informatique, 2nd year</h3>
+          <p class="small">Faculté des Sciences Appliquées de Taroudant (FSAT), Université Ibn Zohr · Taroudant, Morocco</p>
+          <p class="small">Coursework: Algorithms, Data Structures, C Programming, Python, Algebra and Analysis</p>
+        </div>
+        <div>
+          <h3 style="font-size:1.05rem">Certifications</h3>
+          <ul class="pts small">
+            <li>Agentic AI Fundamentals (Edureka, Jul 2026)</li>
+            <li>CS50 (Harvard)</li>
+            <li>Johnson &amp; Johnson Robotics &amp; Controls (Forage, Jun 2026)</li>
+            <li>Claude 101 (Anthropic)</li>
+            <li>1 Million Prompts (UAE)</li>
+          </ul>
+        </div>
+      </div>
+      <p class="small" style="margin:24px 0 0"><strong style="color:var(--fg);font-weight:600">Languages:</strong> Arabic (native) · English (B2) · French (B2)</p>
+    </section>
+
+    <footer>Issam Ait Bellouali · Taroudant, Morocco</footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  var btn=document.getElementById('copy-mail'),label=document.getElementById('mail-label'),text=document.getElementById('mail-text');
+  if(!btn)return;
+  function done(){label.textContent='Copied';setTimeout(function(){label.textContent='Email'},1600)}
+  function select(){var r=document.createRange();r.selectNodeContents(text);var s=window.getSelection();s.removeAllRanges();s.addRange(r)}
+  btn.addEventListener('click',function(){
+    var addr=text.textContent.trim();
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(addr).then(done,function(){select()});return;
+      }
+    }catch(e){}
+    select();
+  });
+})();
+</script>
+
+</body></html>
